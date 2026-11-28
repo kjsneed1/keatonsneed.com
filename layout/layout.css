@@ -452,7 +452,7 @@ path.alt {
 }
 
 #musicBar {
-    height: 60px;
+    height: 48px;
     width: 100%;
     background-color: var(--background);
     border-top: 1px solid var(--border);
@@ -462,16 +462,23 @@ path.alt {
 }
 
 #musicBar img {
-    width: 60px;
+    width: 48px;
     border-right: 1px solid var(--border);
     flex: none;
 }
 
 #musicTitles {
-    width: 200px;
+    width: 160px;
     text-align: left;
     padding: 5px;
     border-right: 1px solid var(--border);
+    overflow: hidden;
+    text-overflow: "...";
+    flex: none;
+}
+
+#musicTitles b {
+    text-wrap: nowrap;
 }
 
 #musicTitles p {
@@ -483,7 +490,7 @@ path.alt {
 #musicControls {
     text-align: center;
     align-content: center;
-    width: 120px;
+    width: 90px;
     border-right: 1px solid var(--border);
     flex: none;
 }
@@ -494,16 +501,44 @@ path.alt {
     background: none;
     border: none;
     margin: 0;
+    padding: 0;
 }
 
 #musicControls button svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     fill: var(--color2light);
 }
 
 #playPauseIcon {
     fill: var(--color1light);
+}
+
+#musicTrack {
+    border-right: 1px solid var(--border);
+    width: 100%;
+    align-content: center;
+    height: 48px;
+    display: flex;
+}
+
+#musicTrack p {
+    height: fit-content;
+    width: 48px;
+    margin: 0;
+    flex: none;
+    height: 100%;
+    align-content: center;
+}
+
+#musicTrack input {
+    width: 100%;
+    -webkit-appearance: none;
+    background: blue;
+    height: 5px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    margin: auto;
 }
 
 @supports not selector(::-webkit-scrollbar-track) {

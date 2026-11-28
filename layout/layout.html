@@ -136,7 +136,10 @@
                 </div>
                 <div class="content"><div class="contentWidthForce"></div></div>
                 <div id="musicBar">
-                    <audio id="musicPlayer" src="/music/Orbit.mp3"></audio>
+                    <audio
+                        id="musicPlayer"
+                        src="/music/Orbit.mp3"
+                        ondurationchange="setMusicDuration()"></audio>
                     <img src="/images/albumCovers/Skyline.png" />
                     <div id="musicTitles">
                         <b>Song Name</b>
@@ -157,11 +160,16 @@
                         </button>
                         <button
                             id="musicForwardButton"
-                            onclick="playPauseMusic()">
+                            onclick="updateMusicTime()">
                             <svg>
                                 <use href="/icons/forward.svg#forward-icon" />
                             </svg>
                         </button>
+                    </div>
+                    <div id="musicTrack">
+                        <p id="musicCurrentTime">0:00</p>
+                        <input type="range" value="0" />
+                        <p id="musicDuration">0:00</p>
                     </div>
                 </div>
             </div>

@@ -235,14 +235,18 @@ const closeBanner = function () {
     banner.classList.add("closed");
 };
 
+let musicTimeInterval;
+
 const playMusic = function () {
     musicPlayer.play();
     playPauseIcon.attributes.href.value = "/icons/pause.svg#pause-icon";
+    musicTimeInterval = setInterval(updateMusicTime, 100);
 };
 
 const pauseMusic = function () {
     musicPlayer.pause();
     playPauseIcon.attributes.href.value = "/icons/play.svg#play-icon";
+    clearInterval(musicTimeInterval);
 };
 
 const playPauseMusic = function () {
@@ -267,7 +271,29 @@ const setMusicPlayer = function (album, song) {
     const albumImage = document.getElementById("musicBar").querySelector("img");
     albumImage.src = `/images/albumCovers/${album}.png`;
 
+    clearInterval(musicTimeInterval);
+
     playMusic();
+};
+
+const updateMusicTime = function () {
+    const currentTime = Math.floor(musicPlayer.currentTime);
+    const duration = Math.floor(musicPlayer.duration);
+    const minutes = String(Math.floor(currentTime / 60));
+    const seconds = String(currentTime % 60);
+
+    musicCurrentTime.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
+
+    //musicTrack.value = Math.floor((currentTime / duration) * 100);
+    console.log(musicTrack.value);
+};
+
+setMusicDuration = function () {
+    const durationTime = Math.round(musicPlayer.duration);
+    const minutes = String(Math.floor(durationTime / 60));
+    const seconds = String(durationTime % 60);
+
+    musicDuration.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
 };
 
 let bannerString = "";
@@ -335,5 +361,13 @@ void (async function () {
     }
 
     const musicPlayer = document.getElementById("musicPlayer");
+    const musicCurrentTime = document.getElementById("musicCurrentTime");
+    const musicDuration = document.getElementById("musicDuration");
     const playPauseIcon = document.getElementById("playPauseIcon");
+    const musicTrack = document.querySelector("#musicTrack input");
+
+    musicTrack.addEventListener("change", () => {
+        musicPlayer.currentTime =
+            musicPlayer.duration * (musicTrack.value / 100);
+    });
 })();
