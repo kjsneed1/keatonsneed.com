@@ -1,4 +1,60 @@
-linkStyle("/layout/layout.css");
+//Get Layout HTML to add content into
+const layout = document.createElement("html");
+const layoutPage = await fetch("/layout/layout.html");
+layout.innerHTML = await layoutPage.text();
+document.body.appendChild(layout);
+
+//Easy function for linking styles to page
+const linkStyle = (href) => {
+    let styleLink = document.createElement("link");
+    styleLink.rel = "stylesheet";
+    styleLink.type = "text/css";
+    styleLink.href = href;
+    document.getElementsByTagName("HEAD")[0].appendChild(styleLink);
+};
+
+window.linkStyle = linkStyle;
+
+//Add content to layout section
+
+const contents = document.querySelector("div.important");
+const contentHolder = document.getElementsByClassName("contentWidthForce")[0];
+
+for (let c of contents.children) {
+    if (c.nodeName === "SCRIPT") {
+        const script = document.createElement("script");
+        if (c.src !== "") {
+            script.src = c.src;
+        }
+        script.type = c.type;
+        script.text = c.text;
+        script.async = c.async;
+
+        contentHolder.appendChild(script);
+    } else {
+        const clone = c.cloneNode(true);
+        contentHolder.appendChild(clone);
+    }
+}
+
+contents.remove();
+
+//Set nav bar links
+
+const navButtons = document.getElementsByClassName("nav")[0].children;
+
+document.getElementById("pageTitle").text = pageTitle;
+document.getElementById("headerTitle").textContent = pageTitle;
+
+let firstLinkId = location.pathname.split("/")[1];
+
+if (firstLinkId === "" || firstLinkId === undefined) {
+    firstLinkId = "home";
+}
+
+const firstLink = document.getElementById(firstLinkId);
+
+firstLink.classList.add("selected");
 
 let isWide = window.matchMedia("(min-width: 769px)");
 
@@ -20,6 +76,9 @@ const navToggle = function () {
     navOpen = !navOpen;
 };
 
+const navToggleButton = document.getElementById("navToggleButton");
+navToggleButton.addEventListener("click", navToggle);
+
 const navWidthCheck = function (isWide) {
     if (isWide.matches) {
         if (!navOpen) {
@@ -38,40 +97,8 @@ const clickOffNav = function () {
     }
 };
 
-const audio = {
-    select: new Audio("/sounds/select.ogg"),
-    mute: new Audio("/sounds/mute.ogg"),
-    unmute: new Audio("/sounds/unmute.ogg"),
-    paint: new Audio("/sounds/paint.ogg"),
-    lightMode: new Audio("/sounds/lightMode.ogg"),
-    darkMode: new Audio("/sounds/darkMode.ogg"),
-    expand: new Audio("/sounds/expand.ogg"),
-    compress: new Audio("/sounds/compress.ogg"),
-};
-
-let muted = localStorage.getItem("muted") === "true" || false;
-
-const playSound = function (sound) {
-    if (!muted) {
-        if (Array.isArray(audio[sound])) {
-            let sChoice = Math.floor(Math.random() * audio[sound].length);
-
-            audio[sound][sChoice].currentTime = 0;
-            audio[sound][sChoice].play();
-        } else {
-            audio[sound].currentTime = 0;
-            audio[sound].play();
-        }
-    }
-};
-
-function linkStyle(href) {
-    let styleLink = document.createElement("link");
-    styleLink.rel = "stylesheet";
-    styleLink.type = "text/css";
-    styleLink.href = href;
-    document.getElementsByTagName("HEAD")[0].appendChild(styleLink);
-}
+const main = document.getElementById("main");
+main.addEventListener("click", clickOffNav);
 
 const setRoute = async function (route, pop = false) {
     if (!pop) {
@@ -79,28 +106,30 @@ const setRoute = async function (route, pop = false) {
         playSound("select");
     }
 
-    let newContent = document.createElement("html");
+    let newContent = document.createElement("div");
     newContent.innerHTML = await (await fetch(route)).text();
 
-    const scripts = newContent.querySelectorAll("script.important");
-
-    for (let s of scripts) {
-        const script = document.createElement("script");
-        if (s.src !== "") {
-            script.src = s.src;
-        }
-        script.text = s.text;
-        document.getElementsByTagName("HEAD")[0].appendChild(script);
+    while (contentHolder.firstChild) {
+        contentHolder.removeChild(contentHolder.lastChild);
     }
 
-    let contentHolder = document.getElementsByClassName("contentWidthForce")[0];
+    const contents = newContent.querySelector("div.important");
 
-    contentHolder.innerHTML = "";
+    for (let c of contents.children) {
+        if (c.nodeName === "SCRIPT") {
+            const script = document.createElement("script");
+            if (c.src !== "") {
+                script.src = c.src;
+            }
+            script.type = c.type;
+            script.text = c.text;
+            script.async = c.async;
 
-    const contents = newContent.querySelectorAll(":not(script).important");
-
-    for (let c of contents) {
-        contentHolder.appendChild(c);
+            contentHolder.appendChild(script);
+        } else {
+            const clone = c.cloneNode(true);
+            contentHolder.appendChild(clone);
+        }
     }
 
     let content = document.getElementsByClassName("content")[0];
@@ -131,11 +160,55 @@ const setRoute = async function (route, pop = false) {
     clickOffNav();
 };
 
+window.setRoute = setRoute;
+
+for (let a of navButtons) {
+    const href = a.href;
+    a.addEventListener("click", async () => {
+        await setRoute(href);
+    });
+    a.removeAttribute("href");
+}
+
 window.history.replaceState(location.pathname, "");
 
 onpopstate = (event) => {
     setRoute(event.state, true);
 };
+
+//Set up sound effects and mute button
+let muted = localStorage.getItem("muted") === "true" || false;
+
+const audio = {
+    select: new Audio("/sounds/select.ogg"),
+    mute: new Audio("/sounds/mute.ogg"),
+    unmute: new Audio("/sounds/unmute.ogg"),
+    paint: new Audio("/sounds/paint.ogg"),
+    lightMode: new Audio("/sounds/lightMode.ogg"),
+    darkMode: new Audio("/sounds/darkMode.ogg"),
+    expand: new Audio("/sounds/expand.ogg"),
+    compress: new Audio("/sounds/compress.ogg"),
+};
+
+const playSound = function (sound) {
+    if (!muted) {
+        if (Array.isArray(audio[sound])) {
+            let sChoice = Math.floor(Math.random() * audio[sound].length);
+
+            audio[sound][sChoice].currentTime = 0;
+            audio[sound][sChoice].play();
+        } else {
+            audio[sound].currentTime = 0;
+            audio[sound].play();
+        }
+    }
+};
+
+const muteIcon = document.getElementById("muteIcon");
+
+if (muted) {
+    muteIcon.src = "/icons/volume-slash.svg";
+}
 
 const handleMute = function () {
     if (muted) {
@@ -151,7 +224,10 @@ const handleMute = function () {
     localStorage.setItem("muted", muted);
 };
 
-let center;
+const muteButton = document.getElementById("muteButton");
+muteButton.addEventListener("click", handleMute);
+
+//Set up fullscreen button
 let fullscreen = localStorage.getItem("fullscreen") === "true" || false;
 
 const handleFullscreen = function () {
@@ -168,7 +244,37 @@ const handleFullscreen = function () {
         playSound("compress");
     }
 };
+const fullscreenIcon = document.getElementById("fullscreenIcon");
 
+const center = document.getElementsByClassName("center")[0];
+
+if (fullscreen) {
+    center.classList.add("fullscreen");
+    fullscreenIcon.src = "/icons/compress.svg";
+}
+
+const fullscnreenButton = document.getElementById("fullscreenButton");
+fullscnreenButton.addEventListener("click", handleFullscreen);
+
+//Set up banner
+let bannerString = btoa(document.getElementsByClassName("banner")[0].innerText);
+
+const closeBanner = function () {
+    let banner = document.getElementsByClassName("banner")[0];
+
+    localStorage.setItem("bannerClosed", bannerString);
+
+    banner.classList.add("closed");
+};
+
+const bannerCloseButton = document.getElementById("bannerCloseButton");
+bannerCloseButton.addEventListener("click", closeBanner);
+
+if (localStorage.getItem("bannerClosed") === bannerString) {
+    closeBanner();
+}
+
+//Set up theme changer
 let themeIsOpen = false;
 
 const hideThemePopup = function () {
@@ -177,6 +283,9 @@ const hideThemePopup = function () {
     const themePopup = document.getElementsByClassName("themePopup")[0];
     themePopup.classList.remove("visible");
 };
+
+const myflex = document.getElementById("myflex");
+myflex.addEventListener("click", hideThemePopup);
 
 const handleThemeOpen = function () {
     themeIsOpen = !themeIsOpen;
@@ -190,6 +299,9 @@ const handleThemeOpen = function () {
     }
 };
 
+const themeButton = document.getElementById("themeButton");
+themeButton.addEventListener("click", handleThemeOpen);
+
 let theme = localStorage.getItem("theme") || "theme1";
 
 const setTheme = function (t) {
@@ -202,6 +314,13 @@ const setTheme = function (t) {
 
     playSound("paint");
 };
+
+const themes = document.getElementsByClassName("themePuck");
+for (let t of themes) {
+    t.addEventListener("click", () => {
+        setTheme(t.classList[1]);
+    });
+}
 
 let darkTheme;
 const darkThemeStorage = localStorage.getItem("darkTheme");
@@ -227,13 +346,25 @@ const toggleTheme = function () {
     }
 };
 
-const closeBanner = function () {
-    let banner = document.getElementsByClassName("banner")[0];
+const themeSlider = document.getElementById("themeSlider");
+themeSlider.addEventListener("click", toggleTheme);
 
-    localStorage.setItem("bannerClosed", bannerString);
+const body = document.getElementById("body");
 
-    banner.classList.add("closed");
-};
+body.classList.add(theme);
+
+if (darkTheme) {
+    body.classList.add("dark");
+} else {
+    body.classList.add("light");
+}
+
+//Set up muisc player
+const musicPlayer = document.getElementById("musicPlayer");
+const musicCurrentTime = document.getElementById("musicCurrentTime");
+const musicDuration = document.getElementById("musicDuration");
+const playPauseIcon = document.getElementById("playPauseIcon");
+const musicTrack = document.querySelector("#musicTrack input");
 
 let musicTimeInterval;
 
@@ -257,6 +388,9 @@ const playPauseMusic = function () {
     }
 };
 
+const playPauseButton = document.getElementById("playPauseButton");
+playPauseButton.addEventListener("click", playPauseMusic);
+
 const setMusicPlayer = function (album, song) {
     musicPlayer.src = `/music/${album}/${song}.mp3`;
 
@@ -276,6 +410,8 @@ const setMusicPlayer = function (album, song) {
     playMusic();
 };
 
+window.setMusicPlayer = setMusicPlayer;
+
 const updateMusicTime = function () {
     const currentTime = Math.floor(musicPlayer.currentTime);
     const duration = Math.floor(musicPlayer.duration);
@@ -284,11 +420,10 @@ const updateMusicTime = function () {
 
     musicCurrentTime.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
 
-    //musicTrack.value = Math.floor((currentTime / duration) * 100);
-    console.log(musicTrack.value);
+    musicTrack.value = Math.floor((currentTime / duration) * 100);
 };
 
-setMusicDuration = function () {
+const setMusicDuration = function () {
     const durationTime = Math.round(musicPlayer.duration);
     const minutes = String(Math.floor(durationTime / 60));
     const seconds = String(durationTime % 60);
@@ -296,78 +431,8 @@ setMusicDuration = function () {
     musicDuration.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
 };
 
-let bannerString = "";
+musicPlayer.addEventListener("durationchange", setMusicDuration);
 
-void (async function () {
-    const layout = document.createElement("html");
-    layout.innerHTML = await (await fetch("/layout/layout.html")).text();
-    document.body.appendChild(layout);
-
-    let content = document.querySelector("div.important");
-    document
-        .getElementsByClassName("contentWidthForce")[0]
-        .appendChild(content);
-    const navButtons = document.getElementsByClassName("nav")[0].children;
-    for (let a of navButtons) {
-        const href = a.href;
-        a.setAttribute(
-            "onclick",
-            `void(async ()=> await setRoute('${href}'))()`,
-        );
-        a.removeAttribute("href");
-    }
-
-    document.getElementById("pageTitle").text = pageTitle;
-    document.getElementById("headerTitle").textContent = pageTitle;
-
-    let firstLinkId = location.pathname.split("/")[1];
-
-    if (firstLinkId === "" || firstLinkId === undefined) {
-        firstLinkId = "home";
-    }
-
-    const firstLink = document.getElementById(firstLinkId);
-
-    firstLink.classList.add("selected");
-
-    const muteIcon = document.getElementById("muteIcon");
-    const fullscreenIcon = document.getElementById("fullscreenIcon");
-
-    if (muted) {
-        muteIcon.src = "/icons/volume-slash.svg";
-    }
-
-    center = document.getElementsByClassName("center")[0];
-
-    if (fullscreen) {
-        center.classList.add("fullscreen");
-        fullscreenIcon.src = "/icons/compress.svg";
-    }
-
-    const body = document.getElementById("body");
-
-    body.classList.add(theme);
-
-    if (darkTheme) {
-        body.classList.add("dark");
-    } else {
-        body.classList.add("light");
-    }
-
-    bannerString = btoa(document.getElementsByClassName("banner")[0].innerText);
-
-    if (localStorage.getItem("bannerClosed") === bannerString) {
-        closeBanner();
-    }
-
-    const musicPlayer = document.getElementById("musicPlayer");
-    const musicCurrentTime = document.getElementById("musicCurrentTime");
-    const musicDuration = document.getElementById("musicDuration");
-    const playPauseIcon = document.getElementById("playPauseIcon");
-    const musicTrack = document.querySelector("#musicTrack input");
-
-    musicTrack.addEventListener("change", () => {
-        musicPlayer.currentTime =
-            musicPlayer.duration * (musicTrack.value / 100);
-    });
-})();
+musicTrack.addEventListener("change", () => {
+    musicPlayer.currentTime = musicPlayer.duration * (musicTrack.value / 100);
+});

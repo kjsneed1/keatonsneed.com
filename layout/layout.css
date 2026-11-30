@@ -103,7 +103,7 @@ path.alt {
     transition: 0.5s;
 }
 
-.myflex {
+#myflex {
     display: flex;
     flex: auto;
     height: 200px;
@@ -175,12 +175,12 @@ path.alt {
     border: 1px solid transparent;
 }
 
-.navContainer {
+#navContainer {
     position: relative;
     z-index: 2;
 }
 
-.navToggleButton {
+#navToggleButton {
     position: absolute;
     left: 100%;
     width: 40px;
@@ -196,7 +196,7 @@ path.alt {
     transition: 0.2s;
 }
 
-.navToggleButton svg {
+#navToggleButton svg {
     width: 16px;
     height: 16px;
     margin: 0;
@@ -373,7 +373,7 @@ path.alt {
     display: inline-block;
 }
 
-.themeSlider {
+#themeSlider {
     margin: auto;
     margin-top: 4px;
     width: 60px;
@@ -385,7 +385,7 @@ path.alt {
     position: relative;
 }
 
-.themeSliderPuck {
+#themeSliderPuck {
     height: 100%;
     width: 30px;
     outline: solid 1px var(--border);
@@ -394,26 +394,26 @@ path.alt {
     transition: margin 0.5s;
 }
 
-.dark .themeSliderPuck {
+.dark #themeSliderPuck {
     margin-left: 0px;
 }
 
-.light .themeSliderPuck {
+.light #themeSliderPuck {
     margin-left: 28px;
 }
 
-.themeSlider svg {
+#themeSlider svg {
     width: 14px;
     height: 14px;
     position: absolute;
     top: 4px;
 }
 
-.themeSlider .moon {
+#themeSlider .moon {
     left: 8px;
 }
 
-.themeSlider .sun {
+#themeSlider .sun {
     right: 8px;
 }
 
@@ -432,7 +432,7 @@ path.alt {
     z-index: 3;
 }
 
-.main {
+#main {
     width: 100%;
     border: solid 1px var(--border);
     border-left: none;
@@ -663,7 +663,7 @@ path.alt {
         height: 22px;
     }
 
-    .navToggleButton:hover {
+    #navToggleButton:hover {
         background-color: var(--backgroundHover);
     }
 
@@ -688,7 +688,7 @@ path.alt {
         background-color: var(--backgroundHover);
     }
 
-    .themeSlider:hover {
+    #themeSlider:hover {
         cursor: var(--pointer), pointer;
     }
 }
@@ -720,7 +720,7 @@ path.alt {
     transition-delay: 0s, 0.5s;
 }
 
-.fullscreen .main {
+.fullscreen #main {
     border-right: none;
     border-bottom: none;
 }
@@ -761,7 +761,7 @@ path.alt {
         height: calc(100vh - 40px);
     }
 
-    .navContainer {
+    #navContainer {
         animation: navClose 0s linear forwards;
         animation-delay: 0.5s;
     }
@@ -788,35 +788,35 @@ path.alt {
         height: 28px;
     }
 
-    .themeSlider {
+    #themeSlider {
         width: 80px;
         height: 30px;
     }
 
-    .themeSliderPuck {
+    #themeSliderPuck {
         width: 40px;
     }
 
-    .light .themeSliderPuck {
+    .light #themeSliderPuck {
         margin-left: 38px;
     }
 
-    .themeSlider svg {
+    #themeSlider svg {
         width: 18px;
         height: 18px;
         margin: 1px 2px;
     }
 
-    .navToggleButton {
+    #navToggleButton {
         display: inline;
     }
 
-    .main {
+    #main {
         border-right: none;
         border-bottom: none;
     }
 
-    .myflex {
+    #myflex {
         border-bottom: none;
     }
 

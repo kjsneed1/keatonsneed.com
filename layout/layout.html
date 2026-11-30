@@ -6,6 +6,7 @@
 
 <head>
     <title id="pageTitle">{pageTitle}</title>
+    <link rel="stylesheet" type="text/css" href="/layout/layout.css" />
 </head>
 
 <body id="body">
@@ -15,13 +16,13 @@
             <div></div>
             <h1 id="headerTitle">{headerTitle}</h1>
             <div>
-                <button onclick="handleMute()">
+                <button id="muteButton">
                     <img id="muteIcon" src="/icons/volume.svg" />
                 </button>
-                <button onclick="handleThemeOpen()">
+                <button id="themeButton">
                     <img src="/icons/fill.svg" />
                 </button>
-                <button id="fullscreenButton" onclick="handleFullscreen()">
+                <button id="fullscreenButton">
                     <img id="fullscreenIcon" src="/icons/expand.svg" />
                 </button>
                 <div class="themePopup">
@@ -30,26 +31,14 @@
                     </div>
                     <div class="themeTop"></div>
                     <div class="themeBox">
-                        <div
-                            onclick="setTheme('theme1')"
-                            class="themePuck theme1"></div>
-                        <div
-                            onclick="setTheme('theme2')"
-                            class="themePuck theme2"></div>
-                        <div
-                            onclick="setTheme('theme3')"
-                            class="themePuck theme3"></div>
-                        <div
-                            onclick="setTheme('theme4')"
-                            class="themePuck theme4"></div>
-                        <div
-                            onclick="setTheme('theme5')"
-                            class="themePuck theme5"></div>
-                        <div
-                            onclick="setTheme('theme6')"
-                            class="themePuck theme6"></div>
-                        <div class="themeSlider" onclick="toggleTheme()">
-                            <div class="themeSliderPuck"></div>
+                        <div class="themePuck theme1"></div>
+                        <div class="themePuck theme2"></div>
+                        <div class="themePuck theme3"></div>
+                        <div class="themePuck theme4"></div>
+                        <div class="themePuck theme5"></div>
+                        <div class="themePuck theme6"></div>
+                        <div id="themeSlider">
+                            <div id="themeSliderPuck"></div>
                             <svg class="moon">
                                 <use href="/icons/moon.svg#moon-icon" />
                             </svg>
@@ -61,9 +50,9 @@
                 </div>
             </div>
         </div>
-        <div class="myflex" onclick="hideThemePopup()">
-            <div class="navContainer">
-                <button class="navToggleButton" onclick="navToggle()">
+        <div id="myflex">
+            <div id="navContainer">
+                <button id="navToggleButton">
                     <svg viewBox="0 0 512 512">
                         <path
                             d="M0,0 L462,0 L472,4 L480,11 L485,18 L487,24 L487,40 L483,50 L476,58 L467,63 L460,65 L2,65 L-8,62 L-17,55 L-23,46 L-25,41 L-25,24 L-21,15 L-14,7 L-6,2 Z "
@@ -119,7 +108,7 @@
                     </a>
                 </div>
             </div>
-            <div class="main" onclick="clickOffNav()">
+            <div id="main">
                 <div class="banner">
                     <div class="bannerMessage1">
                         <b>Hello!</b> Thanks for dropping by!
@@ -127,7 +116,7 @@
                     <div class="bannerMessage2">
                         <b>UPDATE!</b> New look! New me?
                     </div>
-                    <button onclick="closeBanner()">
+                    <button id="bannerCloseButton">
                         <svg>
                             <use
                                 href="/icons/cross-small.svg#cross-small-icon" />
@@ -136,31 +125,26 @@
                 </div>
                 <div class="content"><div class="contentWidthForce"></div></div>
                 <div id="musicBar">
-                    <audio
-                        id="musicPlayer"
-                        src="/music/Orbit.mp3"
-                        ondurationchange="setMusicDuration()"></audio>
+                    <audio id="musicPlayer" src="/music/Orbit.mp3"></audio>
                     <img src="/images/albumCovers/Skyline.png" />
                     <div id="musicTitles">
                         <b>Song Name</b>
                         <p>Song Album</p>
                     </div>
                     <div id="musicControls">
-                        <button id="musicBackButton" onclick="playPauseMusic()">
+                        <button id="musicBackButton">
                             <svg>
                                 <use href="/icons/rewind.svg#rewind-icon" />
                             </svg>
                         </button>
-                        <button id="playPauseButton" onclick="playPauseMusic()">
+                        <button id="playPauseButton">
                             <svg>
                                 <use
                                     id="playPauseIcon"
                                     href="/icons/play.svg#play-icon" />
                             </svg>
                         </button>
-                        <button
-                            id="musicForwardButton"
-                            onclick="updateMusicTime()">
+                        <button id="musicForwardButton">
                             <svg>
                                 <use href="/icons/forward.svg#forward-icon" />
                             </svg>
