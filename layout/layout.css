@@ -532,13 +532,31 @@ path.alt {
 }
 
 #musicTrack input {
-    width: 100%;
     -webkit-appearance: none;
-    background: blue;
-    height: 5px;
+    width: 100%;
+    background: var(--altBackground);
+    height: 10px;
     border: 1px solid var(--border);
     border-radius: 100px;
     margin: auto;
+    cursor: var(--pointer), pointer;
+    transition: 0.2s;
+    overflow: hidden;
+}
+
+#musicTrack input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0px;
+    height: 10px;
+    box-shadow: -10000px 0 0 10000px var(--color1dark);
+    border: none;
+}
+
+#musicTrack input::-moz-range-thumb {
+    width: 0px;
+    height: 10px;
+    box-shadow: -10000px 0 0 10000px var(--color1dark);
+    border: none;
 }
 
 @supports not selector(::-webkit-scrollbar-track) {
@@ -690,6 +708,19 @@ path.alt {
 
     #themeSlider:hover {
         cursor: var(--pointer), pointer;
+    }
+
+    #musicTrack input:hover {
+        background-color: var(--backgroundHover);
+    }
+
+    #musicTrack input:hover::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        box-shadow: -10000px 0 0 10000px var(--color1light);
+    }
+
+    #musicTrack input:hover::-moz-range-thumb {
+        box-shadow: -10000px 0 0 10000px var(--color1light);
     }
 }
 

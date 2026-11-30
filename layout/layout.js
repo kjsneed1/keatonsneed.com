@@ -412,6 +412,8 @@ const setMusicPlayer = function (album, song) {
 
 window.setMusicPlayer = setMusicPlayer;
 
+let trackDrag = false;
+
 const updateMusicTime = function () {
     const currentTime = Math.floor(musicPlayer.currentTime);
     const duration = Math.floor(musicPlayer.duration);
@@ -420,7 +422,9 @@ const updateMusicTime = function () {
 
     musicCurrentTime.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
 
-    musicTrack.value = Math.floor((currentTime / duration) * 100);
+    if (!trackDrag) {
+        musicTrack.value = Math.floor((currentTime / duration) * 1000);
+    }
 };
 
 const setMusicDuration = function () {
@@ -434,5 +438,13 @@ const setMusicDuration = function () {
 musicPlayer.addEventListener("durationchange", setMusicDuration);
 
 musicTrack.addEventListener("change", () => {
-    musicPlayer.currentTime = musicPlayer.duration * (musicTrack.value / 100);
+    musicPlayer.currentTime = musicPlayer.duration * (musicTrack.value / 1000);
+    updateMusicTime();
+});
+
+musicTrack.addEventListener("mousedown", () => {
+    trackDrag = true;
+});
+musicTrack.addEventListener("mouseup", () => {
+    trackDrag = false;
 });
