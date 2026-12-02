@@ -360,6 +360,7 @@ if (darkTheme) {
 }
 
 //Set up muisc player
+
 const musicPlayer = document.getElementById("musicPlayer");
 const musicCurrentTime = document.getElementById("musicCurrentTime");
 const musicDuration = document.getElementById("musicDuration");
@@ -391,7 +392,18 @@ const playPauseMusic = function () {
 const playPauseButton = document.getElementById("playPauseButton");
 playPauseButton.addEventListener("click", playPauseMusic);
 
-const setMusicPlayer = function (album, song) {
+async function makeChromeSeekable() {
+    var uReader = new XMLHttpRequest();
+    uReader.open("GET", musicPlayer.src, true);
+    uReader.responseType = "blob";
+    uReader.onload = () => {
+        musicPlayer.src = URL.createObjectURL(uReader.response);
+        playMusic();
+    };
+    uReader.send();
+}
+
+const setMusicPlayer = async function (album, song) {
     musicPlayer.src = `/music/${album}/${song}.mp3`;
 
     const songTitle = document.getElementById("musicTitles").querySelector("b");
@@ -407,7 +419,9 @@ const setMusicPlayer = function (album, song) {
 
     clearInterval(musicTimeInterval);
 
-    playMusic();
+    console.log("test");
+
+    await makeChromeSeekable();
 };
 
 window.setMusicPlayer = setMusicPlayer;
