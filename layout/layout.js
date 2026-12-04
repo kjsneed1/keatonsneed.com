@@ -437,7 +437,9 @@ const updateMusicTime = function () {
     musicCurrentTime.textContent = `${minutes}:${seconds.padStart(2, "0")}`;
 
     if (!trackDrag) {
-        musicTrack.value = Math.floor((currentTime / duration) * 1000);
+        musicTrack.value = Math.floor(
+            (musicPlayer.currentTime / duration) * 1000,
+        );
     }
 };
 
